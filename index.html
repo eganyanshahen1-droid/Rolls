@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rolls-Royce Motor Cars — Inspiring Greatness</title>
+  <link rel="icon" href="1-14.webp" type="image/x-icon">
+</head>
+<body>
+  <style>
+  :root{
+    --void:#0c0a0d;
+    --aubergine:#241429;
+    --aubergine-light:#3a2242;
+    --champagne:#c9a769;
+    --champagne-dim:#8f7748;
+    --parchment:#ece7dd;
+    --smoke:#948e88;
+    --hair: rgba(236,231,221,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--parchment);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:0.02em;}
+  a{color:inherit;text-decoration:none;}
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    font-size:11px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--champagne);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .eyebrow .wing{width:22px;height:10px;opacity:0.85;}
+  ::selection{background:var(--champagne);color:var(--void);}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px 5vw;
+    background:linear-gradient(to bottom, rgba(12,10,13,0.85), transparent);
+    transition:background .4s ease, padding .4s ease;
+  }
+  nav.scrolled{background:rgba(12,10,13,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:16px 5vw;border-bottom:1px solid var(--hair);}
+  .wordmark{
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px;letter-spacing:0.38em;
+    text-transform:uppercase;
+    color:var(--parchment);
+  }
+  .wordmark span{color:var(--champagne);}
+  .nav-links{display:flex;gap:44px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;}
+  .nav-links a{position:relative;padding-bottom:4px;color:var(--smoke);transition:color .3s;}
+  .nav-links a:hover{color:var(--champagne);}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--champagne);transition:width .35s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;border:1px solid var(--champagne-dim);padding:10px 20px;color:var(--champagne);transition:all .3s;}
+  .nav-cta:hover{background:var(--champagne);color:var(--void);}
+  .burger{display:none;}
+
+  /* HERO */
+  .hero{
+    height:100svh;position:relative;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:0 5vw 8vh;
+    background:
+      radial-gradient(ellipse at 70% 20%, rgba(58,34,66,0.55), transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(201,167,105,0.06), transparent 50%),
+      linear-gradient(180deg, var(--void) 0%, var(--aubergine) 120%);
+    overflow:hidden;
+  }
+  .hero-wing{
+    position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-58%);
+    width:min(90vw,900px);
+    opacity:0.9;
+  }
+  .hero-wing path{
+    fill:none;stroke:var(--champagne);stroke-width:0.6;
+    stroke-dasharray:1400;stroke-dashoffset:1400;
+    animation:draw 3.2s ease forwards 0.3s;
+    opacity:0.55;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .hero-content{position:relative;z-index:2;max-width:720px;}
+  .hero .eyebrow{margin-bottom:18px;opacity:0;animation:rise 1s ease forwards 1.6s;}
+  .hero h1{
+    font-size:clamp(48px,8vw,104px);
+    line-height:0.95;
+    font-weight:300;
+    color:var(--parchment);
+    opacity:0;animation:rise 1s ease forwards 1.8s;
+  }
+  .hero h1 em{font-style:normal;color:var(--champagne);}
+  .hero p{
+    margin-top:22px;max-width:460px;
+    font-size:16px;line-height:1.7;color:var(--smoke);
+    opacity:0;animation:rise 1s ease forwards 2s;
+  }
+  .hero-actions{margin-top:38px;display:flex;gap:28px;align-items:center;opacity:0;animation:rise 1s ease forwards 2.2s;}
+  .btn-primary{
+    background:var(--champagne);color:var(--void);
+    padding:16px 34px;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;
+    transition:all .35s ease; border:1px solid var(--champagne);
+  }
+  .btn-primary:hover{background:transparent;color:var(--champagne);}
+  .btn-ghost{font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--parchment);border-bottom:1px solid var(--hair);padding-bottom:4px;transition:border-color .3s,color .3s;}
+  .btn-ghost:hover{color:var(--champagne);border-color:var(--champagne);}
+  @keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+  .scroll-cue{
+    position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+    font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--smoke);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    opacity:0;animation:rise 1s ease forwards 2.6s;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--champagne),transparent);animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+  section{padding:130px 5vw;position:relative;}
+  .section-head{max-width:640px;margin-bottom:70px;}
+  .section-head h2{font-size:clamp(32px,4vw,54px);margin-top:16px;font-weight:300;}
+  .section-head p{margin-top:20px;color:var(--smoke);font-size:15px;line-height:1.8;max-width:520px;}
+
+  /* MODELS */
+  .models{background:var(--void);}
+  .model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);}
+  .model-card{
+    background:var(--void);padding:52px 34px;min-height:340px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    position:relative;overflow:hidden;cursor:pointer;
+  }
+  .model-card::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(160deg, var(--aubergine-light), transparent 70%);
+    opacity:0;transition:opacity .5s ease;
+  }
+  .model-card:hover::before{opacity:0.9;}
+  .model-num{font-size:11px;letter-spacing:0.2em;color:var(--champagne-dim);position:relative;z-index:1;}
+  .model-card h3{font-size:34px;margin-top:auto;position:relative;z-index:1;transition:color .3s;}
+  .model-card:hover h3{color:var(--champagne);}
+  .model-card .tag{font-size:13px;color:var(--smoke);margin-top:10px;position:relative;z-index:1;}
+  .model-card .go{
+    margin-top:26px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;color:var(--parchment);position:relative;z-index:1;
+    opacity:0;transform:translateY(6px);transition:all .4s ease;
+  }
+  .model-card:hover .go{opacity:1;transform:translateY(0);}
+  .model-card .go .arrow{width:16px;height:1px;background:var(--champagne);position:relative;}
+  .model-card .go .arrow::after{content:'';position:absolute;right:0;top:-2px;width:5px;height:5px;border-top:1px solid var(--champagne);border-right:1px solid var(--champagne);transform:rotate(45deg);}
+
+  /* BESPOKE / COACHBUILD */
+  .bespoke{
+    background:var(--aubergine);
+    display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;
+  }
+  .bespoke-visual{height:520px;position:relative;border:1px solid var(--hair);}
+  .bespoke-visual svg{width:100%;height:100%;}
+  .bespoke-text .eyebrow{margin-bottom:20px;}
+  .bespoke-text h2{font-size:clamp(30px,3.6vw,48px);}
+  .bespoke-text p{margin-top:22px;color:var(--smoke);line-height:1.85;font-size:15px;max-width:460px;}
+  .bespoke-quote{
+    margin-top:34px;padding-left:24px;border-left:1px solid var(--champagne-dim);
+    font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--parchment);
+    max-width:440px;
+  }
+  .bespoke-text .btn-primary{margin-top:36px;display:inline-block;}
+
+  /* CRAFT / MATERIALS */
+  .craft{background:var(--void);text-align:center;}
+  .craft .section-head{margin-left:auto;margin-right:auto;text-align:center;}
+  .craft .section-head p{margin-left:auto;margin-right:auto;}
+  .craft-row{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+  }
+  .craft-item{padding:52px 20px;border-right:1px solid var(--hair);}
+  .craft-item:last-child{border-right:none;}
+  .craft-item .figure{font-family:'Cormorant Garamond',serif;font-size:44px;color:var(--champagne);}
+  .craft-item .label{margin-top:14px;font-size:12px;letter-spacing:0.08em;color:var(--smoke);line-height:1.6;}
+
+  /* PROVENANCE / CTA BAND */
+  .cta-band{
+    background:linear-gradient(120deg, var(--aubergine-light), var(--void) 80%);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:30px;
+  }
+  .cta-band h2{font-size:clamp(28px,3.6vw,44px);max-width:560px;}
+  .cta-band-actions{display:flex;gap:24px;align-items:center;}
+
+  footer{
+    background:var(--void);border-top:1px solid var(--hair);
+    padding:70px 5vw 34px;
+  }
+  .footer-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:50px;padding-bottom:60px;}
+  .footer-brand .wordmark{font-size:19px;}
+  .footer-brand p{margin-top:18px;color:var(--smoke);font-size:13px;line-height:1.8;max-width:280px;}
+  .footer-col h4{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--champagne);margin-bottom:20px;}
+  .footer-col a{display:block;font-size:13px;color:var(--smoke);margin-bottom:13px;transition:color .3s;}
+  .footer-col a:hover{color:var(--parchment);}
+  .footer-bottom{
+    border-top:1px solid var(--hair);padding-top:26px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
+    font-size:11px;color:var(--smoke);letter-spacing:0.04em;
+  }
+  .footer-bottom a{color:var(--smoke);margin-left:22px;}
+  .footer-bottom a:hover{color:var(--champagne);}
+
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .model-grid{grid-template-columns:1fr;}
+    .bespoke{grid-template-columns:1fr;}
+    .bespoke-visual{height:320px;order:-1;}
+    .craft-row{grid-template-columns:repeat(2,1fr);}
+    .craft-item{border-bottom:1px solid var(--hair);}
+    .footer-top{grid-template-columns:1fr 1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;}
+  }
+  .tag img{width:100%;height:100%;object-fit:cover;margin-top:10px;border-radius:4px;}
+  .bespoke-visual img{width:100%;height:100%;object-fit:cover;}
+</style>
+<nav id="nav">
+  <div class="wordmark">ROLLS<span>-</span>ROYCE</div>
+  <div class="nav-links">
+    <a href="#models">Մոդելներ</a>
+    <a href="#bespoke">Bespoke</a>
+    <a href="#craft">Վարպետություն</a>
+    <a href="#contact">Կապ</a>
+  </div>
+  <a href="#contact" class="nav-cta">Գտնել դիլեր</a>
+</nav>
+
+
+<section class="models" id="models">
+  <div class="section-head">
+    <div class="eyebrow"> Ընտանիք</div>
+    <h2>Մեքենաներ, ստեղծված<br>ցանկության համար</h2>
+    <p>Phantom-ից մինչև Cullinan, յուրաքանչյուր մոդել կրում է իր առանձնահատուկ բնավորությունը՝ Rolls-Royce-ի հոգու ներքո։</p>
+  </div>
+  <div class="model-grid">
+    <div class="model-card">
+      <div class="model-num">Flagship</div>
+      <div>
+        <h3>Phantom</h3>
+        <div class="tag">
+            <img src="https://hips.hearstapps.com/hmg-prod/images/2026-rolls-royce-phantom-pr-123-690cd211484fb.jpg?crop=0.553xw:0.554xh;0.106xw,0.344xh&resize=2048:*" alt="Rolls-Royce Phantom exterior">
+            Աշխարհի գագաթնակետային ավտոմեքենան</div>
+        <div class="go">Ուսումնասիրել<span class="arrow"></span></div>
+      </div>
+    </div>
+    <div class="model-card">
+      <div class="model-num">Grand Tourer</div>
+      <div>
+        <h3>Spectre</h3>
+        <div class="tag">
+          <img src="https://blackfoxmotors.de/wp-content/uploads/2024/07/394A0556-scaled.jpg" alt="Rolls-Royce Spectre front view">Ամբողջովին էլեկտրական Rolls-Royce</div>
+        <div class="go">Ուսումնասիրել<span class="arrow"></span></div>
+      </div>
+    </div>
+    <div class="model-card">
+      <div class="model-num">Effortless</div>
+      <div>
+        <h3>Ghost</h3>
+        <div class="tag">
+          <img src="https://media.ed.edmunds-media.com/rolls-royce/ghost/2025/ot/2025_rolls-royce_ghost_f34_ot_31925_1280.jpg" alt="Ghost">
+          Ամենամաքուր արտահայտություն
+        </div>
+        <div class="go">Ուսումնասիրել<span class="arrow"></span></div>
+      </div>
+    </div>
+    <div class="model-card">
+      <div class="model-num">Beyond Roads</div>
+      <div>
+        <h3>Cullinan</h3>
+        <div class="tag">
+          <img src="https://hips.hearstapps.com/hmg-prod/images/img-0347-674e289960a99.jpg" alt="Cullinan">
+          Անսահման ազատություն, ամեն տեղանքում
+        </div>
+        <div class="go">Ուսումնասիրել<span class="arrow"></span></div>
+      </div>
+    </div>
+    <div class="model-card">
+      <div class="model-num">Alter Ego</div>
+      <div>
+        <h3>Black Badge</h3>
+        <div class="tag">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNI3cld1C736lLKFk7czadLzDYvnv4vqrVJuwA0eJYa3CiT5-YEfzUoPMS&s=10" alt="Black Badge">
+          Ամենահզոր Rolls-Royce-ը երբևէ
+        </div>
+        <div class="go">Ուսումնասիրել<span class="arrow"></span></div>
+      </div>
+    </div>
+    <div class="model-card">
+      <div class="model-num">Configure</div>
+      <div>
+        <h3>Կառուցեք Ձերը</h3>
+        <div class="tag">
+          <img src="https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/project-nightingale/bespoke/desktop/D-BESPOKE-PROJECT-NIGHTINGALE-IMAGE.jpg/jcr:content/renditions/cq5dam.web.2880.webp" alt="Configure">
+          Անհատականացրեք ձեր Rolls-Royce-ը
+        </div>
+        <div class="go">Սկսել<span class="arrow"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bespoke" id="bespoke">
+  <div class="bespoke-visual ">
+    <img src="https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/bb-spectre-series-ii/product/metadata/RRMC-Single-Card-BLACK-BADGE-SPECTRE-SERIES-II-DISCOVER-PAGE.jpg/jcr:content/renditions/cq5dam.web.1920.webp" alt="Bespoke Rolls-Royce">
+  </div>
+  <div class="bespoke-text">
+    <div class="eyebrow">Bespoke</div>
+    <h2>Ձեր տեսլականը,<br>մեր վարպետությունը</h2>
+    <p>Bespoke-ը Rolls-Royce-ի ամենամաքուր արտահայտությունն է. գույնի, նյութի և մանրամասնի ամեն ընտրություն արտացոլում է պատվիրատուի անհատականությունը՝ Գուդվուդի արհեստավորների ձեռքով։</p>
+    <div class="bespoke-quote">«Եթե կարող եք երևակայել, մենք կարող ենք ստեղծել»</div>
+    <a href="#contact" class="btn-primary">Բացահայտել Coachbuild-ը</a>
+  </div>
+</section>
+
+<section class="craft" id="craft">
+  <div class="section-head">
+    <div class="eyebrow">Վարպետություն</div>
+    <h2>Ձեռագործ ճշգրտություն</h2>
+    <p>Ամեն Rolls-Royce-ը ծնվում է Գուդվուդի արտադրամասում՝ մարդկային ձեռքերով, ոչ թե ավտոմատացված գծով։</p>
+  </div>
+  <div class="craft-row">
+    <div class="craft-item"><div class="figure">450+</div><div class="label">Ժամ՝ ներկի յուրաքանչյուր շերտի<br>ձեռքով փայլեցման համար</div></div>
+    <div class="craft-item"><div class="figure">400</div><div class="label">Կաշվե կաշվի ընտրություն ամեն<br>սրահի համար</div></div>
+    <div class="craft-item"><div class="figure">10 000</div><div class="label">Ասեղնագործության ասեղնահյուս<br>մեկ նախշի վրա</div></div>
+    <div class="craft-item"><div class="figure">1904</div><div class="label">Տարեթիվ, երբ սկսվեց<br>ավանդույթը</div></div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <h2>Սկսեք ձեր<br>Rolls-Royce-ի ուղևորությունը</h2>
+  <div class="cta-band-actions">
+    <a href="#" class="btn-primary">Հարցում ուղարկել</a>
+    <a href="#" class="btn-ghost">Գտնել դիլեր</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="wordmark">ROLLS<span>-</span>ROYCE</div>
+      <p>Motor Cars Limited — Գուդվուդ, Անգլիա։ Այս էջը ոգեշնչված նմանակում է, ստեղծված ցուցադրական նպատակով։</p>
+    </div>
+    <div class="footer-col">
+      <h4>Մոդելներ</h4>
+      <a href="#">Phantom</a>
+      <a href="#">Spectre</a>
+      <a href="#">Ghost</a>
+      <a href="#">Cullinan</a>
+    </div>
+    <div class="footer-col">
+      <h4>Բրենդ</h4>
+      <a href="#">Bespoke</a>
+      <a href="#">Coachbuild</a>
+      <a href="#">Վարպետություն</a>
+      <a href="#">Կարիերա</a>
+    </div>
+    <div class="footer-col">
+      <h4>Աջակցում</h4>
+      <a href="#">Կապ</a>
+      <a href="#">Գտնել դիլեր</a>
+      <a href="#">ՀՏՀ</a>
+      <a href="#">Գաղտնիություն</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Rolls-Royce Motor Cars</div>
+    <div><a href="#">Պայմաններ</a><a href="#">Գաղտնիության քաղաքականություն</a></div>
+  </div>
+</footer>
+</body>
+</html>
